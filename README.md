@@ -187,3 +187,32 @@ To delete a country from the database, you can use the following DELETE request:
 ### Example Response
 
 A successful response will return a `404 Error: Not Found` to show that the country no longer exists within the database. If you then try to execute a 'Get One' request on the country you just deleted, the same message will be displayed.
+
+## Update a Country's Information
+
+### Example Request
+
+To update a country's stored information, the request must contain the update object as it's body. Such a request could look as such:
+
+```JSON
+UPDATE /countries/India
+{
+  name: "India2",
+  capital: "NEW New Delhi",
+  population: 1000000000,
+  languages: "Hindi, Bengali, ..."
+}
+```
+
+### Example Response
+
+A successful response will return a JSON array containing the updated information about the country, similar to the following:
+
+```JSON
+{
+  name: "India2",
+  capital: "NEW New Delhi",
+  population: 1000000000,
+  languages: "Hindi, Bengali, ..."
+}
+```

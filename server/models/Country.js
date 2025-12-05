@@ -81,7 +81,7 @@ class Country {
   // Define a function that allows the details about a country to be updated
   async update(data) {
     // Use object destructuring to assign values to the required inputs
-    // DAta comes from the JSON body of a HTML PATCH request
+    // Data comes from the JSON body of a HTML PATCH request
     const { name, capital, population, languages } = data;
     // Try and find a country with a name that has been passed
     const existingCountry = await db.query(
