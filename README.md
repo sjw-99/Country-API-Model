@@ -132,7 +132,7 @@ A successful response will return a JSON array of countries objects, similar to 
 
 ## Get one country
 
-### Example request
+### Example Request
 
 To retrieve a single country, you can use the following GET request:
 
@@ -149,4 +149,41 @@ A successful response will return a JSON array containing a single country objec
       {"id": 1,
       "name": "Brazil",
       "capital": "Brasilia"}
-    ]
+    ]```
+
+## Create a country
+
+### Example Request
+
+To create a new country in the database, you can use the following POST request:
+
+`POST /countries`
+
+`curl -X POST http://localhost:<port>/countries/`
+
+## Example Response
+
+A successful response will return a JSON array containing a single country object representing the country that you created, similar to the following:
+
+    ```json
+    [
+      {"id": 10,
+      "name": "Wales",
+      "capital": "Cardiff",
+      "population": "3100000",
+      "languages": "Welsh"}
+    ]```
+
+## Delete a Country
+
+### Example Request
+
+To delete a country from the database, you can use the following DELETE request:
+
+`DELETE /countries/Japan`
+
+`curl -X DELETE http://localhost:<port>/countries/Japan`
+
+### Example Response
+
+A successful response will return a `404 Error: Not Found` to show that the country no longer exists within the database. If you then try to execute a 'Get One' request on the country you just deleted, the same message will be displayed.

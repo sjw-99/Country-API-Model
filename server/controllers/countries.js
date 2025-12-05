@@ -39,7 +39,26 @@ async function create(req, res) {
     // Send the status code along with a JSON object of the new country
     res.status(201).json(newCountry);
   } catch (err) {
+    // Send an error message if the country cant be found
     res.status(400).json({ error: err.message });
+  }
+}
+
+async function update(req, res) {
+  try {
+    // Get the name of the country to be updated from the request parameters
+    const name = req.params.name;
+    // Get the data to update the country with from the request body
+    const data = req.body;
+    // Fetch the country from the db using its name
+    const country = await Country.getOneCountryByName(name);
+    // Update the country
+    const updatedCountry = await country.update(data);
+    // Return a success code along with the updated country as a JSON object
+    res.status(200).json(updatedCountry);
+  } catch (err) {
+    // Send an error message if the country cant be found
+    res.status(404).json({ error: err.message });
   }
 }
 

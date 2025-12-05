@@ -19,5 +19,8 @@ countryRouter.post("/", countryController.create);
 // Create a router for a DELETE request made at an endpoint with a specific country's name
 countryRouter.delete("/:name", countryController.destroy);
 
+// Create a router for a PATCH request made at an endpoint with a specific country's name
+countryRouter.patch("/:name", countryController.update);
+
 // Export the router
 module.exports = countryRouter;

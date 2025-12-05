@@ -56,7 +56,7 @@ class Country {
   // Define function that creates a new country
   static async create(data) {
     // Use object destructuring to assign values to the required inputs
-    // Data comes from the JSON body of an index POST request
+    // Data comes from the JSON body of a HTML POST request
     const { name, capital, population, languages } = data;
     // Try and find a country with the name that has been passed
     const existingCountry = await db.query(
@@ -75,6 +75,32 @@ class Country {
     } else {
       // Throw an error if the country already exists
       throw new Error("A Country with this name already exists.");
+    }
+  }
+
+  // Define a function that allows the details about a country to be updated
+  async update(data) {
+    // Use object destructuring to assign values to the required inputs
+    // DAta comes from the JSON body of a HTML PATCH request
+    const { name, capital, population, languages } = data;
+    // Try and find a country with a name that has been passed
+    const existingCountry = await db.query(
+      // Check that the country exists
+      "SELECT name FROM country WHERE LOWER(name) = LOWER($1);",
+      [this.name]
+    );
+    // If the country exists in the db
+    if (existingCountry.rows.length === 1) {
+      // Update the values for each column with the data sent in the PATCH request
+      let response = await db.query(
+        "UPDATE country SET (name, capital, population, languages) = ($1, $2, $3, $4) RETURNING *;",
+        [name, capital, population, languages]
+      );
+      // Return the updated version of the country
+      return new Country(response.rows[0]);
+    } else {
+      // If the country can't be found, throw an error
+      throw new Error("Unable to find country: " + this.name);
     }
   }
 
