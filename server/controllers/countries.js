@@ -85,4 +85,5 @@ module.exports = {
   show,
   create,
   destroy,
+  update,
 };

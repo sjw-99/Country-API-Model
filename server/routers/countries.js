@@ -1,4 +1,4 @@
-// Import router fucntionality from express
+// Import router functionality from express
 const { Router } = require("express");
 
 // Import the controller
